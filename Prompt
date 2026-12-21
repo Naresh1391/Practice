@@ -1,16 +1,26 @@
-Review the complete Stored XSS remediation changes across all 7 modified files.
 
-I am not experienced with ExtJS, so please perform a careful backward-compatibility and security review.
+Please review the current "ForgeRockSessionValidator" implementation that you generated for the LSR application.
 
-Specifically:
+The primary requirement is to validate the incoming "FSESSION" cookie against the configured ForgeRock session-validation URL.
 
-1. Identify all custom renderers that are not covered by gridTextRenderer().
-2. Check whether any custom renderer can still render untrusted database values as HTML.
-3. Check for double HTML encoding.
-4. Identify columns that intentionally use HTML formatting and whether the changes break their display.
-5. Verify that encodeGridTextIn() correctly identifies and covers all intended grids.
-6. Check whether the changes affect sorting, filtering, date formatting, or other grid functionality.
-7. Verify whether the backend CDATA vulnerability is addressed separately.
-8. Identify any new security vulnerabilities introduced by these changes.
+The current implementation contains approximately 400 lines of code. I want to reduce unnecessary complexity without compromising security or existing application functionality.
 
-Do not modify the code. Provide findings file by file, with line numbers and recommended corrections.
+Please follow these instructions:
+
+1. Identify the minimum functionality required to securely validate the FSESSION cookie using the ForgeRock API.
+2. Check whether the existing LSR application already has reusable HTTP clients, configuration utilities, JSON parsers, logging utilities or authentication mechanisms.
+3. Reuse existing application functionality instead of creating duplicate implementations.
+4. Remove unnecessary complexity such as custom caching, excessive helper methods and additional infrastructure if they are not required by the application.
+5. Retain essential security protections, including HTTPS validation, appropriate timeouts, safe cookie handling, response validation and proper exception handling.
+6. Ensure that the ForgeRock response is validated correctly and that the authenticated user identity is checked where required.
+7. Do not introduce any changes to existing authentication, authorization or business functionality.
+8. Do not remove any security protection without explaining why it is unnecessary.
+
+Before changing the code, provide:
+
+- Explanation of each major component in the current implementation.
+- Which components are essential and which can be removed.
+- The proposed simplified implementation.
+- Explanation of how the simplified implementation prevents the original vulnerability.
+
+Do not modify the code immediately. First provide the analysis and proposed changes for review.
