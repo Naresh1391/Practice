@@ -1,26 +1,26 @@
+I am working on the LSR application (Java 8, Maven). Logback is already fixed. Two Black Duck vulnerabilities remain:
 
-Please review the current "ForgeRockSessionValidator" implementation that you generated for the LSR application.
+1. Apache Commons Codec 1.16.0 – Black Duck recommends 1.23.0.
+2. Apache Taglibs 1.1.1 – Black Duck recommends 1.1.2, but 1.1.2 also shows a High vulnerability.
 
-The primary requirement is to validate the incoming "FSESSION" cookie against the configured ForgeRock session-validation URL.
+I will provide the LSR source code, pom.xml, Black Duck URL and JFrog URL.
 
-The current implementation contains approximately 400 lines of code. I want to reduce unnecessary complexity without compromising security or existing application functionality.
+Please investigate and help me fix these vulnerabilities.
 
-Please follow these instructions:
+- Check whether dependencies are direct or transitive.
+- Identify the exact CVE/BDSA and fixed versions.
+- Verify Java 8 and application compatibility.
+- Check available versions in JFrog.
+- Compare with other projects if useful.
+- Recommend the safest vulnerability-free compatible versions.
 
-1. Identify the minimum functionality required to securely validate the FSESSION cookie using the ForgeRock API.
-2. Check whether the existing LSR application already has reusable HTTP clients, configuration utilities, JSON parsers, logging utilities or authentication mechanisms.
-3. Reuse existing application functionality instead of creating duplicate implementations.
-4. Remove unnecessary complexity such as custom caching, excessive helper methods and additional infrastructure if they are not required by the application.
-5. Retain essential security protections, including HTTPS validation, appropriate timeouts, safe cookie handling, response validation and proper exception handling.
-6. Ensure that the ForgeRock response is validated correctly and that the authenticated user identity is checked where required.
-7. Do not introduce any changes to existing authentication, authorization or business functionality.
-8. Do not remove any security protection without explaining why it is unnecessary.
+Important instructions:
 
-Before changing the code, provide:
+1. Do not modify any files without my approval.
+2. Do not assume Black Duck's recommended version is vulnerability-free.
+3. If you cannot access a URL, tell me exactly what information or screenshot you need.
+4. Ask me for any missing details one at a time.
+5. Before suggesting changes, explain which pom.xml entries need updating and why.
+6. After my approval, help me implement, build, test and verify the fixes through a fresh Black Duck scan.
 
-- Explanation of each major component in the current implementation.
-- Which components are essential and which can be removed.
-- The proposed simplified implementation.
-- Explanation of how the simplified implementation prevents the original vulnerability.
-
-Do not modify the code immediately. First provide the analysis and proposed changes for review.
+Guide me step by step. Keep explanations simple because I am new to vulnerability remediation.
