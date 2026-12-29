@@ -1,26 +1,11 @@
-I am working on the LSR application (Java 8, Maven). Logback is already fixed. Two Black Duck vulnerabilities remain:
+I reviewed the proposed fix for the shared JDBC connection vulnerability. The new implementation changes the existing user-based connection pool to a ThreadLocal/request-scoped connection approach, which appears to address the concurrent transaction-sharing issue.
 
-1. Apache Commons Codec 1.16.0 – Black Duck recommends 1.23.0.
-2. Apache Taglibs 1.1.1 – Black Duck recommends 1.1.2, but 1.1.2 also shows a High vulnerability.
+However, since approximately 80% of the class has been modified, I would like to validate a few things before accepting the changes:
 
-I will provide the LSR source code, pom.xml, Black Duck URL and JFrog URL.
+1. Is ThreadLocal properly removed after every request, including exception scenarios?
+2. Are commit, rollback and connection cleanup handled consistently?
+3. Does the new implementation retain database connection pooling, or does it create a new physical connection for every request?
+4. Have all existing callers of the old connection-management methods been migrated?
+5. Have concurrent requests from the same user been tested to confirm transaction isolation?
 
-Please investigate and help me fix these vulnerabilities.
-
-- Check whether dependencies are direct or transitive.
-- Identify the exact CVE/BDSA and fixed versions.
-- Verify Java 8 and application compatibility.
-- Check available versions in JFrog.
-- Compare with other projects if useful.
-- Recommend the safest vulnerability-free compatible versions.
-
-Important instructions:
-
-1. Do not modify any files without my approval.
-2. Do not assume Black Duck's recommended version is vulnerability-free.
-3. If you cannot access a URL, tell me exactly what information or screenshot you need.
-4. Ask me for any missing details one at a time.
-5. Before suggesting changes, explain which pom.xml entries need updating and why.
-6. After my approval, help me implement, build, test and verify the fixes through a fresh Black Duck scan.
-
-Guide me step by step. Keep explanations simple because I am new to vulnerability remediation.
+Could we validate these points before merging the fix?
