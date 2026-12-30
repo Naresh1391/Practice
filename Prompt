@@ -1,11 +1,15 @@
-I reviewed the proposed fix for the shared JDBC connection vulnerability. The new implementation changes the existing user-based connection pool to a ThreadLocal/request-scoped connection approach, which appears to address the concurrent transaction-sharing issue.
+Review the Stored XSS vulnerability fix (CWE-79) against the complete vulnerability report.
 
-However, since approximately 80% of the class has been modified, I would like to validate a few things before accepting the changes:
+The current change in utils.js overrides Ext.form.ComboBox.initList and applies Ext.util.Format.htmlEncode() to the displayField.
 
-1. Is ThreadLocal properly removed after every request, including exception scenarios?
-2. Are commit, rollback and connection cleanup handled consistently?
-3. Does the new implementation retain database connection pooling, or does it create a new physical connection for every request?
-4. Have all existing callers of the old connection-management methods been migrated?
-5. Have concurrent requests from the same user been tested to confirm transaction isolation?
+Please verify:
 
-Could we validate these points before merging the fix?
+1. Does this fix cover every ComboBox rendering path, including custom templates?
+2. Identify all ExtJS Grid rendering locations where entity names are displayed without HTML encoding.
+3. Check dispositions.js and other files mentioned in the vulnerability report.
+4. Verify whether entity names are also safely encoded when returned through JSON or rendered through other UI components.
+5. Check whether server-side validation is required when saving entity names.
+6. Ensure the fix does not break existing ComboBox functionality or legitimate entity names.
+7. Identify any remaining stored XSS execution paths.
+
+Do not modify code yet. First provide a file-by-file analysis showing which locations are fixed and which still need changes. Do not assume the vulnerability is resolved just because the default ComboBox template is encoded.
