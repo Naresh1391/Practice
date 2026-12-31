@@ -1,15 +1,372 @@
-Review the Stored XSS vulnerability fix (CWE-79) against the complete vulnerability report.
+Task: Complete Functional and Technical Reverse Engineering of DMS Application
 
-The current change in utils.js overrides Ext.form.ComboBox.initList and applies Ext.util.Format.htmlEncode() to the displayField.
+I am new to the Data Management System (DMS) application. I need you to thoroughly analyze the entire existing codebase and create a comprehensive but easy-to-understand functional and technical documentation.
 
-Please verify:
+My objective is to understand how every screen, tab, field, dropdown, button, validation, business rule and workflow works.
 
-1. Does this fix cover every ComboBox rendering path, including custom templates?
-2. Identify all ExtJS Grid rendering locations where entity names are displayed without HTML encoding.
-3. Check dispositions.js and other files mentioned in the vulnerability report.
-4. Verify whether entity names are also safely encoded when returned through JSON or rendered through other UI components.
-5. Check whether server-side validation is required when saving entity names.
-6. Ensure the fix does not break existing ComboBox functionality or legitimate entity names.
-7. Identify any remaining stored XSS execution paths.
+Do not simply describe the UI based on field names. Trace the actual implementation in the source code.
 
-Do not modify code yet. First provide a file-by-file analysis showing which locations are fixed and which still need changes. Do not assume the vulnerability is resolved just because the default ComboBox template is encoded.
+1. Application-wide analysis
+
+First, understand the overall application architecture.
+
+Identify:
+
+- Application entry points.
+- Frontend technology and UI framework.
+- Backend architecture.
+- Controllers, servlets, services and business logic.
+- Database tables and entities.
+- Stored procedures, SQL queries and external service integrations.
+- Authentication and authorization mechanisms.
+- Session handling.
+- Configuration and property files.
+
+Explain how a user action on the UI travels through the application and reaches the database or external service.
+
+Provide an easy-to-understand architecture flow.
+
+2. Analyze every navigation tab
+
+Identify every main navigation tab, submenu, child screen and nested functionality available in the application.
+
+Analyze at least the following tabs wherever they exist:
+
+1. New Entity Setup
+2. Compliance / Sanctions Screen
+3. Validate Portfolio Structure
+4. Dispositions
+5. Maintain Entities
+6. Contacts
+7. Property Management Companies
+8. Mass Upload/Download
+9. Admin
+10. User Management
+
+Do not restrict your analysis to these names. Discover all additional tabs and subtabs from the actual application implementation.
+
+For EVERY screen, document the following:
+
+A. Screen purpose
+
+- What is this screen used for?
+- Why does the business need this screen?
+- Which type of user normally uses it?
+- What business process does it support?
+- What happens before accessing this screen?
+- What happens after completing the operation?
+
+B. Every field-level explanation
+
+For each individual field, document:
+
+Attribute| Explanation
+Field name| Actual UI field name
+Business meaning| What it represents in simple business language
+UI type| Textbox, dropdown, checkbox, date picker, button, etc.
+Mandatory or optional| Whether it is required
+Default value| Whether it gets populated automatically
+Data source| Database table, API, configuration or hardcoded value
+Validation| Actual validation applied
+Dependency| Other fields or conditions affecting this field
+Backend mapping| Corresponding Java variable, DTO, entity or parameter
+Database mapping| Table and column, if identifiable
+
+Explain the fields in simple language suitable for someone new to the DMS business domain.
+
+C. Field dependencies and business rules
+
+This is extremely important.
+
+Identify how each field depends on other fields.
+
+For example:
+
+- Does selecting a particular dropdown value enable or disable another field?
+- Does selecting one value change the available options in another dropdown?
+- Is a field mandatory only when another field has a particular value?
+- Does a selected portfolio determine which other fields or records are loaded?
+- Are there parent-child relationships?
+- Are there restrictions based on user role, account type, security group or portfolio status?
+- Are there date-based conditions?
+- Are there database records that must already exist?
+
+Document every dependency that can be verified from the code.
+
+Provide a dependency table for each screen.
+
+Example:
+
+Field A| Selected value/condition| Impact on Field B| Result
+Portfolio| Portfolio selected| Portfolio details| Loaded from backend
+Account Type| Specific type| Additional field| Mandatory, if implemented
+
+Do not use these illustrative examples as actual application rules unless verified in the code.
+
+3. Detailed analysis of every button and user action
+
+For every screen, inspect every button and action.
+
+Examples:
+
+- Select
+- Search
+- Add
+- Update
+- Delete
+- Save
+- Submit
+- Validate
+- Cancel
+- Upload
+- Download
+
+For each action explain:
+
+1. What happens when the user clicks it?
+2. What information is collected from the UI?
+3. Which JavaScript or frontend function is called?
+4. Which backend endpoint/controller is invoked?
+5. Which service and business logic execute?
+6. Which database tables are queried or updated?
+7. What validations happen before execution?
+8. What is the successful outcome?
+9. What errors can occur?
+10. Does it change data permanently or only retrieve information?
+
+Show the complete execution flow with actual class and method names.
+
+4. Special focus: Validate Portfolio Structure
+
+Analyze this screen in depth.
+
+I want to understand the complete portfolio validation process.
+
+Investigate:
+
+- What happens when the user clicks Select Portfolio?
+- Where does the portfolio dropdown/list get its data?
+- What information is retrieved after selecting a portfolio?
+- What conditions determine whether a portfolio can be selected?
+- Which database tables are involved?
+- What relationships between portfolios, entities and accounts are checked?
+- What validations happen when the Validate button is clicked?
+- What are all possible validation failures?
+- What conditions produce a successful validation?
+- Does validation check parent-child relationships?
+- Does it check missing records, duplicate records, inactive records or incorrect mappings?
+- Does it check portfolio status, access permissions or entity relationships?
+- What happens when validation fails?
+- Does validation update any database records?
+- What happens after successful validation?
+
+IMPORTANT: I am currently encountering an error similar to "Error validating the portfolio structure" after selecting a portfolio.
+
+Investigate the actual implementation to identify all possible reasons for this error.
+
+Trace the complete call flow from portfolio selection to the validation response.
+
+Separate:
+
+1. Conditions that occur during portfolio selection.
+2. Conditions that occur during portfolio validation.
+3. Backend/database failures.
+4. Authorization failures.
+5. Data-related validation failures.
+
+Create a troubleshooting table containing the condition, expected behaviour, possible error and relevant source code location.
+
+Do not assume that portfolio selection itself performs validation. Verify the actual execution sequence.
+
+5. Special focus: Compliance / Sanctions Screen
+
+Analyze this screen in detail.
+
+I want to know the minimum inputs required to successfully execute its primary business operation.
+
+Investigate:
+
+- Every available field.
+- Mandatory and optional fields.
+- Default values.
+- Dropdown dependencies.
+- Conditional mandatory fields.
+- Validation order.
+- Database lookups.
+- Business rules.
+- User-role restrictions.
+- What happens when only minimum inputs are provided?
+- What happens when optional inputs are provided?
+- What happens when required inputs are missing?
+- What happens when invalid combinations are entered?
+- What happens when matching or conflicting records are found?
+- What happens when no records are found?
+
+Create a field dependency matrix.
+
+Also create practical test scenarios covering:
+
+- Minimum valid input.
+- Missing mandatory input.
+- Invalid input.
+- Valid individual fields but invalid combination.
+- Boundary conditions.
+- No matching records.
+- Multiple matching records.
+- Unauthorized user.
+- Successful execution.
+
+Identify the exact conditions from the source code. Do not invent business rules.
+
+6. Identify relationships between different screens
+
+Investigate whether the output of one screen is used as input for another screen.
+
+For example:
+
+- Does New Entity Setup create information later used in Maintain Entities?
+- Does Portfolio Structure validation depend on entities created elsewhere?
+- Does Compliance/Sanctions information affect other operations?
+- Do Contacts and Property Management Companies have relationships with entities?
+- Do Admin roles and security groups control access to other screens?
+- Does Mass Upload/Download affect records maintained through other screens?
+
+Create a cross-screen dependency matrix.
+
+Source screen| Target screen| Data shared| Dependency| Evidence
+
+Only document relationships that can be established from the implementation.
+
+7. Database investigation
+
+For each screen identify:
+
+- Tables accessed.
+- Tables inserted into.
+- Tables updated.
+- Tables deleted from.
+- Join relationships.
+- Primary and foreign keys.
+- Important columns.
+- Queries used for dropdown population.
+- Queries used for validation.
+- Stored procedures, if any.
+
+Explain the purpose of the relevant tables in simple language.
+
+If the database schema or table definitions are unavailable, clearly mark them as not verified.
+
+8. Admin and User Management analysis
+
+Investigate all administration functionality, including:
+
+- User creation.
+- User deletion.
+- User updates.
+- Account types.
+- Security groups.
+- Assigned security groups.
+- Available roles.
+- Assigned roles.
+- Permission checks.
+- Access restrictions.
+
+For example, in the Manage Roles screen, explain:
+
+- What Person ID represents.
+- What KerberosID represents.
+- Difference between Account Type, Security Groups and Roles.
+- What happens when a security group is assigned.
+- What happens when a role is assigned.
+- Whether the two are independent or related.
+- How the application determines whether a user can access a particular screen.
+
+Trace the actual authorization implementation.
+
+9. Error and validation documentation
+
+For every screen, collect the validation messages and error messages implemented in the application.
+
+For each error explain:
+
+- When it occurs.
+- Which condition triggers it.
+- Whether it is generated by frontend or backend.
+- What the user needs to correct.
+- Relevant Java class and method.
+- Whether the error is related to data, business logic, authorization or infrastructure.
+
+10. Required documentation structure
+
+Create a folder named:
+
+docs/DMS_FUNCTIONAL_GUIDE/
+
+Create the following documents:
+
+1. 01_APPLICATION_OVERVIEW.md
+2. 02_NAVIGATION_AND_SCREEN_INVENTORY.md
+3. 03_SCREEN_FIELD_LEVEL_DETAILS.md
+4. 04_FIELD_DEPENDENCIES_AND_BUSINESS_RULES.md
+5. 05_SCREEN_WORKFLOWS_AND_BUTTON_ACTIONS.md
+6. 06_PORTFOLIO_STRUCTURE_VALIDATION.md
+7. 07_COMPLIANCE_AND_SANCTIONS.md
+8. 08_DATABASE_TABLES_AND_RELATIONSHIPS.md
+9. 09_ADMIN_AND_USER_MANAGEMENT.md
+10. 10_ERROR_MESSAGES_AND_TROUBLESHOOTING.md
+11. 11_CROSS_SCREEN_DEPENDENCIES.md
+12. 12_TEST_SCENARIOS_AND_VALIDATION_MATRIX.md
+
+11. Documentation quality requirements
+
+Very important:
+
+- Write in simple, clear English.
+- Assume the reader is new to the DMS application.
+- Explain technical terms when first introduced.
+- Do not just list Java classes. Explain what they actually do.
+- Include real code references: file names, class names, method names and line numbers wherever possible.
+- Include execution flows and dependency diagrams using Mermaid where useful.
+- Include actual SQL queries when identifiable.
+- Distinguish mandatory fields from conditionally mandatory fields.
+- Explain combinations of fields, not just individual field validations.
+- Explain both successful and unsuccessful scenarios.
+- Avoid repeating the same information across documents.
+- Maintain consistent terminology throughout.
+
+12. Strict accuracy requirements
+
+Do not guess or assume any business logic.
+
+If a condition cannot be confirmed from the code, explicitly mark it as:
+
+"Not verified from source code."
+
+If something requires database data, environment configuration or business-team confirmation, identify that separately.
+
+Clearly distinguish:
+
+1. Verified from source code.
+2. Inferred from implementation.
+3. Requires database verification.
+4. Requires business-team confirmation.
+
+Do not modify application source code, existing configurations or database data.
+
+Your task is documentation and analysis only.
+
+13. Final deliverable
+
+I want a comprehensive DMS guide that I can use as a reference while working on any screen.
+
+After completing the analysis, provide:
+
+- A complete screen inventory.
+- A summary of all business workflows.
+- The most important field dependencies.
+- All identified validations.
+- All database relationships.
+- The most common failure conditions.
+- Any areas where additional business clarification is required.
+
+Start by scanning the complete repository and identifying the application structure. Then proceed screen by screen. Do not stop after analyzing only the first screen.
